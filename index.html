@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LSMF is an experimental Linux security-hardening framework focused on explicit authorization, recoverable changes, and evidence-backed behavior.">
+  <meta name="theme-color" content="#17252b">
+  <link rel="canonical" href="https://lsmf.jessiehink.ca/">
+  <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <title>LSMF — Linux Security Management Framework</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="LSMF home">
+        <img src="/assets/logo/lsmf-logo-horizontal.svg" alt="LSMF" width="214" height="64">
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="#principles">Principles</a></li>
+          <li><a href="#scope">Current scope</a></li>
+          <li><a href="#limitations">Limitations</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div>
+          <p class="eyebrow">Experimental Linux security-hardening framework</p>
+          <h1 id="hero-title">Security hardening with clear boundaries</h1>
+          <p class="lede">LSMF combines a Bash engine with an unprivileged PySide6/Qt desktop interface, built around explicit authorization, recoverable changes, and evidence-backed behavior.</p>
+          <div class="actions" aria-label="Project actions">
+            <span class="button button-muted" aria-disabled="true">GitHub repository coming soon</span>
+            <a class="button button-secondary" href="#limitations">Read current limitations</a>
+          </div>
+        </div>
+        <aside class="status-card" aria-labelledby="status-title">
+          <p class="status-label">Current status</p>
+          <h2 id="status-title">Not production-ready</h2>
+          <p>Workstation or production installation is not approved. Test live hardening and rollback only in explicitly disposable systems.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="principles" aria-labelledby="principles-title">
+      <div class="shell">
+        <p class="eyebrow">Operating principles</p>
+        <h2 id="principles-title">Caution built into the workflow</h2>
+        <div class="card-grid">
+          <article class="principle-card">
+            <span class="step" aria-hidden="true">01</span>
+            <h3>Bounded privilege</h3>
+            <p>The Qt desktop stays unprivileged. Privileged requests cross a typed, fixed, default-deny helper boundary with per-action authorization.</p>
+          </article>
+          <article class="principle-card">
+            <span class="step" aria-hidden="true">02</span>
+            <h3>Recoverable changes</h3>
+            <p>The project emphasizes backup-first mutation, exact rollback, durable recovery, bounded output, and protected audit records.</p>
+          </article>
+          <article class="principle-card">
+            <span class="step" aria-hidden="true">03</span>
+            <h3>Evidence before claims</h3>
+            <p>Source checks, package inspection, and isolated VM evidence are distinct. Mocks or successful process launches do not replace VM evidence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" aria-labelledby="boundary-title">
+      <div class="shell boundary-grid">
+        <div>
+          <p class="eyebrow">Privilege architecture</p>
+          <h2 id="boundary-title">An ordinary-user interface with a narrow system boundary</h2>
+          <p>Qt is the only graphical interface; the application has no browser or HTTP control surface. A source checkout does not install, register, enable, or start the privileged helper.</p>
+        </div>
+        <div class="flow" aria-label="LSMF privilege flow">
+          <div class="flow-node"><strong>Unprivileged Qt</strong><span>Review and request</span></div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-node"><strong>Typed helper boundary</strong><span>Default deny and authorize per action</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="scope" aria-labelledby="scope-title">
+      <div class="shell two-column">
+        <div>
+          <p class="eyebrow">Current scope</p>
+          <h2 id="scope-title">What exists today</h2>
+          <p>Four Bash module scripts currently cover SSH, firewall, network, and kernel hardening. An unprivileged PySide6/Qt interface sits above the Bash engine.</p>
+          <ul class="check-list">
+            <li>Bash and Python source checks</li>
+            <li>Headless Qt checks</li>
+            <li>Protocol and security checks</li>
+            <li>Temporary-root integration checks</li>
+            <li>Debian-package inspection</li>
+          </ul>
+        </div>
+        <aside class="evidence-card" aria-labelledby="evidence-title">
+          <h3 id="evidence-title">Bounded VM evidence</h3>
+          <p>One recorded Debian-family package passed one bounded offline Ubuntu 24.04 amd64 VM row.</p>
+          <p>Publication metadata later changed the package, so a newly built archive requires replacement VM verification before binary release.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section limitations" id="limitations" aria-labelledby="limitations-title">
+      <div class="shell">
+        <p class="eyebrow">Important status</p>
+        <h2 id="limitations-title">Know the limits before evaluating LSMF</h2>
+        <div class="limitations-grid">
+          <ul>
+            <li>LSMF is not production-ready.</li>
+            <li>Workstation or production installation is not approved.</li>
+            <li>Live hardening and rollback belong only in explicitly disposable systems.</li>
+          </ul>
+          <ul>
+            <li>Mutable Qt cancellation is disabled because a same-connection terminal-ordering defect remains unresolved.</li>
+            <li>Linux Mint and other distributions are targets, not verified support claims.</li>
+            <li>New binary archives need replacement VM verification.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section evaluate" aria-labelledby="evaluate-title">
+      <div class="shell narrow">
+        <p class="eyebrow">Evaluate responsibly</p>
+        <h2 id="evaluate-title">Keep live testing disposable</h2>
+        <p>Reviewing source and automated checks can inform an evaluation, but neither establishes production safety. Do not treat mocks, source tests, process launches, or package inspection as a substitute for isolated VM evidence.</p>
+        <p class="repository-status"><strong>Repository status:</strong> GitHub repository coming soon. The source link will be enabled only after public access is independently verified.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div>
+        <img src="/assets/logo/lsmf-logo-horizontal.svg" alt="LSMF" width="174" height="52">
+        <p>Linux Security Management Framework</p>
+      </div>
+      <div>
+        <p>LSMF was developed with substantial assistance from AI coding tools. AI involvement does not establish correctness or eliminate defects.</p>
+        <p>LSMF source is MIT-licensed. Its package redistributes Qt for Python components under their applicable open-source terms.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
