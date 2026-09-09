@@ -65,3 +65,34 @@ public with CI and CodeQL green.
 
 - index.html
 - SITE_CHANGE_LOG_2026-09-09.md (this record, new file)
+
+---
+
+## Change set: footer author link (same day, second change)
+
+Purpose: link the LSMF site footer to the owner's personal site
+(https://jessiehink.ca) to complete cross-site linking after the DNS
+reconciliation (lsmf.jessiehink.ca CNAME corrected to lsmf-website.pages.dev
+on 2026-09-09).
+
+## Changes
+
+- index.html: added footer line "Created and maintained by Jessie Hink" with
+  a link to https://jessiehink.ca. Wording states authorship only; LSMF is a
+  solo-maintained project, so "cofounder" wording was deliberately avoided to
+  keep every public claim exact.
+- .gitignore: added `.wrangler/` (local deployment state must not be tracked).
+
+## Verification performed before publishing
+
+- No analytics, cookies, trackers, remote fonts, or third-party runtime
+  requests added; site remains static.
+- No internal handoffs, private paths, personal data, or credentials added.
+- Live check after deploy: https://lsmf.jessiehink.ca/ footer contains the
+  jessiehink.ca link.
+
+## Files changed
+
+- index.html
+- .gitignore
+- SITE_CHANGE_LOG_2026-09-09.md (this record)
