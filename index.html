@@ -19,9 +19,10 @@
       </a>
       <nav aria-label="Primary navigation">
         <ul>
-          <li><a href="#principles">Principles</a></li>
-          <li><a href="#scope">Current scope</a></li>
+          <li><a href="#audience">For reviewers</a></li>
+          <li><a href="#evidence">Evidence</a></li>
           <li><a href="#limitations">Limitations</a></li>
+          <li><a href="#contribute">How to help</a></li>
         </ul>
       </nav>
     </div>
@@ -31,19 +32,44 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="shell hero-grid">
         <div>
-          <p class="eyebrow">Experimental Linux security-hardening framework</p>
-          <h1 id="hero-title">Security hardening with clear boundaries</h1>
-          <p class="lede">LSMF combines a Bash engine with an unprivileged PySide6/Qt desktop interface, built around explicit authorization, recoverable changes, and evidence-backed behavior.</p>
+          <p class="eyebrow">LSMF Community Preview</p>
+          <h1 id="hero-title">Inspect Linux hardening changes before they reach your system</h1>
+          <p class="lede">LSMF is an experimental, community-first framework for people evaluating explicit, reviewable, and recoverable Linux hardening workflows—not a promise of one-click safety.</p>
           <div class="actions" aria-label="Project actions">
-            <span class="button button-muted" aria-disabled="true">GitHub repository coming soon</span>
-            <a class="button button-secondary" href="#limitations">Read current limitations</a>
+            <a class="button button-primary" href="https://github.com/jessMyself/LSMF">Browse the source</a>
+            <a class="button button-secondary" href="#evidence">See what was tested</a>
           </div>
         </div>
         <aside class="status-card" aria-labelledby="status-title">
-          <p class="status-label">Current status</p>
-          <h2 id="status-title">Not production-ready</h2>
-          <p>Workstation or production installation is not approved. Test live hardening and rollback only in explicitly disposable systems.</p>
+          <p class="status-label">0.4.0-rc1 Community Preview</p>
+          <h2 id="status-title">Verified on one disposable Ubuntu row</h2>
+          <p>Not production-ready. Recorded VM rows cover the packaged helper on Ubuntu 24.04.4 amd64 disposable clones only. No binary from the current source archive is published as VM-verified — a changed artifact or distribution requires its own verification.</p>
         </aside>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="audience" aria-labelledby="audience-title">
+      <div class="shell">
+        <p class="eyebrow">Built for careful evaluation</p>
+        <h2 id="audience-title">For people who inspect before they trust</h2>
+        <p class="section-intro">LSMF is opening early so its boundaries, recovery model, documentation, packaging, and claims can be challenged—not so untested users will install it on important systems.</p>
+        <div class="card-grid audience-grid">
+          <article class="principle-card">
+            <span class="step" aria-hidden="true">Review</span>
+            <h3>Security and Linux developers</h3>
+            <p>Trace the desktop interface, restricted system helper, per-action authorization, audit path, and recovery lockout.</p>
+          </article>
+          <article class="principle-card">
+            <span class="step" aria-hidden="true">Test</span>
+            <h3>Disposable-VM evaluators</h3>
+            <p>Reproduce bounded checks, report the exact image and artifact, and keep observations within the evidence.</p>
+          </article>
+          <article class="principle-card">
+            <span class="step" aria-hidden="true">Improve</span>
+            <h3>Potential contributors</h3>
+            <p>Strengthen tests, documentation, accessibility, packaging, and recovery behavior while keeping every limitation visible.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -86,24 +112,25 @@
       </div>
     </section>
 
-    <section class="section" id="scope" aria-labelledby="scope-title">
+    <section class="section" id="evidence" aria-labelledby="scope-title">
       <div class="shell two-column">
         <div>
-          <p class="eyebrow">Current scope</p>
-          <h2 id="scope-title">What exists today</h2>
-          <p>Four Bash module scripts currently cover SSH, firewall, network, and kernel hardening. An unprivileged PySide6/Qt interface sits above the Bash engine.</p>
-          <ul class="check-list">
-            <li>Bash and Python source checks</li>
-            <li>Headless Qt checks</li>
-            <li>Protocol and security checks</li>
-            <li>Temporary-root integration checks</li>
-            <li>Debian-package inspection</li>
+          <p class="eyebrow">Evidence ledger</p>
+          <h2 id="scope-title">Specific results, kept in their proper scope</h2>
+          <p>Four Bash module scripts cover Secure Shell (SSH), firewall, network, and kernel hardening. The exact current candidate combines them with an unprivileged desktop interface and a narrow system helper.</p>
+          <ul class="evidence-list">
+            <li><strong>226 / 226</strong><span>Python tests passed (CI, 2026-09-09)</span></li>
+            <li><strong>9 / 9</strong><span>Shell tests passed</span></li>
+            <li><strong>Passed</strong><span>Source, dependency, privacy, claim, headless Qt, and .deb package checks</span></li>
+            <li><strong>Recorded</strong><span>Disconnect, concurrency, crash-recovery, reboot, and Polkit prompt-matrix scenarios passed on a disposable Ubuntu clone</span></li>
           </ul>
         </div>
         <aside class="evidence-card" aria-labelledby="evidence-title">
-          <h3 id="evidence-title">Bounded VM evidence</h3>
-          <p>One recorded Debian-family package passed one bounded offline Ubuntu 24.04 amd64 VM row.</p>
-          <p>Publication metadata later changed the package, so a newly built archive requires replacement VM verification before binary release.</p>
+          <p class="status-label">Bounded VM evidence</p>
+          <h3 id="evidence-title">Ubuntu 24.04.4 amd64</h3>
+          <p>The recorded package row covered exact artifact hashing, offline install and reinstall, ordinary-user Qt startup, root refusal, headless-caller rejection, uninstall, clean shutdown, and powered-off disk integrity.</p>
+          <p><strong>Scope:</strong> the recorded package on disposable Ubuntu clones. Debian, Linux Mint, and other distributions are not currently supported, and evidence does not transfer to a changed artifact.</p>
+          <p class="verified-date"><strong>Last recorded:</strong> September 9, 2026</p>
         </aside>
       </div>
     </section>
@@ -119,20 +146,26 @@
             <li>Live hardening and rollback belong only in explicitly disposable systems.</li>
           </ul>
           <ul>
-            <li>Mutable Qt cancellation is disabled because a same-connection terminal-ordering defect remains unresolved.</li>
-            <li>Linux Mint and other distributions are targets, not verified support claims.</li>
-            <li>New binary archives need replacement VM verification.</li>
+            <li>Any running request — audit, verification, apply, or rollback — can be cancelled from the desktop; cancellation is delivered on the helper's own connection.</li>
+            <li>Debian, Linux Mint, and other distributions are not currently supported.</li>
+            <li>A changed binary requires its own applicable verification.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="section evaluate" aria-labelledby="evaluate-title">
+    <section class="section evaluate" id="contribute" aria-labelledby="evaluate-title">
       <div class="shell narrow">
-        <p class="eyebrow">Evaluate responsibly</p>
-        <h2 id="evaluate-title">Keep live testing disposable</h2>
-        <p>Reviewing source and automated checks can inform an evaluation, but neither establishes production safety. Do not treat mocks, source tests, process launches, or package inspection as a substitute for isolated VM evidence.</p>
-        <p class="repository-status"><strong>Repository status:</strong> GitHub repository coming soon. The source link will be enabled only after public access is independently verified.</p>
+        <p class="eyebrow">Transparency is part of the product</p>
+        <h2 id="evaluate-title">Start with evidence, limitations, and source</h2>
+        <p>The public repository ships the code, claim matrix, VM evidence records, security policy, AI-assistance disclosure, licensing notices, and known limitations together.</p>
+        <p>Reviewing source and automated checks can inform an evaluation, but neither establishes production safety. Live testing belongs only in explicitly disposable systems.</p>
+        <div class="contribution-list" aria-label="Ways to contribute to the public repository">
+          <p><strong>Review</strong><span>Trace a security boundary and report concrete, reproducible concerns.</span></p>
+          <p><strong>Reproduce</strong><span>Repeat the documented disposable-VM evidence with exact image and artifact details.</span></p>
+          <p><strong>Improve</strong><span>Strengthen tests, documentation, accessibility, packaging, or recovery behavior.</span></p>
+        </div>
+        <p class="repository-status"><strong>Repository status:</strong> Public at <a href="https://github.com/jessMyself/LSMF">github.com/jessMyself/LSMF</a>. Source is MIT-licensed; see the repository security policy before reporting an issue.</p>
       </div>
     </section>
   </main>
@@ -144,7 +177,7 @@
         <p>Linux Security Management Framework</p>
       </div>
       <div>
-        <p>LSMF was developed with substantial assistance from AI coding tools. AI involvement does not establish correctness or eliminate defects.</p>
+        <p>LSMF was developed with substantial assistance from AI coding tools. Every contribution remains subject to human accountability, review, testing, licensing, and security requirements.</p>
         <p>LSMF source is MIT-licensed. Its package redistributes Qt for Python components under their applicable open-source terms.</p>
       </div>
     </div>
